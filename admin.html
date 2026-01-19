@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Portfolio Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        'primary-hover': '#1d4ed8',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen transition-colors">
+    <!-- Login Overlay -->
+    <div id="login-overlay"
+        class="fixed inset-0 bg-gray-900 dark:bg-black z-[100] flex items-center justify-center transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-2xl w-full max-w-md mx-4">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+                <i class="fas fa-lock text-primary mb-2 block text-4xl mx-auto"></i>
+                Admin Login
+            </h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                    <input type="password" id="login-password" required
+                        class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div id="login-error" class="text-red-500 text-sm hidden text-center">Incorrect password</div>
+                <button type="submit"
+                    class="w-full bg-primary hover:bg-primary-hover text-white py-3 rounded-lg font-bold shadow-lg transition-transform hover:scale-[1.02]">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-slate-800 shadow-md p-4 mb-8 border-b border-gray-200 dark:border-slate-700 blur-sm transition-all duration-300"
+        id="main-nav">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-900 dark:text-white">
+                <i class="fas fa-cog text-primary"></i> لوحة التحكم
+            </h1>
+            <div class="flex gap-4 items-center">
+                <button id="theme-toggle"
+                    class="px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+                </button>
+                <a href="index.html" class="text-primary hover:text-primary-hover font-medium transition-colors">
+                    <i class="fas fa-arrow-left"></i> الموقع الرئيسي
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 pb-12 blur-sm transition-all duration-300" id="main-content">
+        <!-- Tabs -->
+        <div
+            class="flex border-b border-gray-200 dark:border-slate-700 mb-8 overflow-x-auto bg-white dark:bg-slate-800 rounded-t-lg">
+            <button onclick="showTab('profile', this)"
+                class="tab-btn px-6 py-3 border-b-2 border-primary text-primary font-medium whitespace-nowrap transition-all">
+                <i class="fas fa-user"></i> الملف الشخصي
+            </button>
+            <button onclick="showTab('skills', this)"
+                class="tab-btn px-6 py-3 text-gray-500 dark:text-gray-400 hover:text-primary font-medium whitespace-nowrap transition-all">
+                <i class="fas fa-code"></i> المهارات
+            </button>
+            <button onclick="showTab('projects', this)"
+                class="tab-btn px-6 py-3 text-gray-500 dark:text-gray-400 hover:text-primary font-medium whitespace-nowrap transition-all">
+                <i class="fas fa-project-diagram"></i> المشاريع
+            </button>
+            <button onclick="showTab('experience', this)"
+                class="tab-btn px-6 py-3 text-gray-500 dark:text-gray-400 hover:text-primary font-medium whitespace-nowrap transition-all">
+                <i class="fas fa-briefcase"></i> الخبرات
+            </button>
+            <button onclick="showTab('settings', this)"
+                class="tab-btn px-6 py-3 text-gray-500 dark:text-gray-400 hover:text-primary font-medium whitespace-nowrap transition-all">
+                <i class="fas fa-sliders-h"></i> الإعدادات
+            </button>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile-tab"
+            class="tab-content active bg-white dark:bg-slate-800 p-6 rounded-b-lg rounded-tr-lg shadow-lg">
+            <h2 class="text-lg font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-edit text-primary"></i> تحرير الملف الشخصي
+            </h2>
+            <form id="profile-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name
+                            (English)</label>
+                        <input type="text" name="name" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الاسم
+                            (بالعربي)</label>
+                        <input type="text" name="name_ar"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            dir="rtl">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Job Title
+                            (English)</label>
+                        <input type="text" name="title" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">المسمى الوظيفي
+                            (بالعربي)</label>
+                        <input type="text" name="title_ar"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            dir="rtl">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Profile Image</label>
+                    <div class="flex items-center gap-4">
+                        <div id="image-preview"
+                            class="w-16 h-16 rounded-full bg-gray-200 dark:bg-slate-600 bg-cover bg-center border-2 border-primary">
+                        </div>
+                        <label
+                            class="cursor-pointer bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-600 transition-colors">
+                            <span>Upload Image...</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+                        </label>
+                    </div>
+                    <input type="hidden" name="image_url">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio
+                            (English)</label>
+                        <textarea name="bio" rows="4"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">نبذة تعريفية
+                            (بالعربي)</label>
+                        <textarea name="bio_ar" rows="4"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            dir="rtl"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">About Me Content
+                            (English)</label>
+                        <textarea name="about_text" rows="4"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">محتوى "من أنا"
+                            (بالعربي)</label>
+                        <textarea name="about_text_ar" rows="4"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            dir="rtl"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Availability
+                            Status (English)</label>
+                        <input type="text" name="availability"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            placeholder="I'm currently available for freelance work...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">حالة التوفر
+                            (بالعربي)</label>
+                        <input type="text" name="availability_ar"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            dir="rtl" placeholder="متاح حالياً للعمل الحر...">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                        <input type="email" name="email" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
+                        <input type="text" name="phone"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Location
+                            (English)</label>
+                        <input type="text" name="location"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الموقع
+                            (بالعربي)</label>
+                        <input type="text" name="location_ar"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none"
+                            dir="rtl">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-lg font-medium shadow-lg transition-all w-full md:w-auto">
+                    <i class="fas fa-save"></i> Save Changes / حفظ التغييرات
+                </button>
+            </form>
+        </div>
+
+        <!-- Skills Tab -->
+        <div id="skills-tab" class="tab-content bg-white dark:bg-slate-800 p-6 rounded-b-lg rounded-tr-lg shadow-lg">
+            <h2 class="text-lg font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-list text-primary"></i> إدارة المهارات
+            </h2>
+            <div id="skills-list" class="space-y-2 mb-6"></div>
+            <hr class="my-6 border-gray-200 dark:border-slate-700">
+            <h3 class="font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-plus-circle text-green-600"></i> إضافة مهارة جديدة
+            </h3>
+            <form id="skill-form" class="space-y-4">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <select name="category"
+                        class="border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                        <option value="Development">تطوير / Development</option>
+                        <option value="Data Analysis">تحليل البيانات / Data Analysis</option>
+                    </select>
+                    <input type="text" name="name" placeholder="Skill Name (EN)" required
+                        class="border border-gray-300 dark:border-slate-600 p-3 rounded-lg flex-1 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="name_ar" placeholder="اسم المهارة (AR)" dir="rtl"
+                        class="border border-gray-300 dark:border-slate-600 p-3 rounded-lg flex-1 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" name="icon" placeholder="Icon (e.g. fab fa-js)"
+                        class="border border-gray-300 dark:border-slate-600 p-3 rounded-lg w-full md:w-1/2 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="number" name="percent" placeholder="%" min="1" max="100"
+                        class="border border-gray-300 dark:border-slate-600 p-3 rounded-lg w-full md:w-1/4 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+                <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                    <i class="fas fa-plus"></i> إضافة
+                </button>
+            </form>
+        </div>
+
+        <!-- Projects Tab -->
+        <div id="projects-tab" class="tab-content bg-white dark:bg-slate-800 p-6 rounded-b-lg rounded-tr-lg shadow-lg">
+            <h2 class="text-lg font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-folder text-primary"></i> إدارة المشاريع
+            </h2>
+            <div id="projects-list" class="space-y-4 mb-6"></div>
+            <hr class="my-6 border-gray-200 dark:border-slate-700">
+            <h3 class="font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-plus-circle text-green-600"></i> إضافة مشروع جديد
+            </h3>
+            <form id="project-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="title" placeholder="Project Title (EN)" required
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="title_ar" placeholder="عنوان المشروع (AR)" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <textarea name="description" placeholder="Description (EN)" rows="3" required
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary"></textarea>
+                    <textarea name="description_ar" placeholder="الوصف (AR)" rows="3" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="tags" placeholder="Tags (EN) - Comma separated"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="tags_ar" placeholder="الوسوم (AR) - مفصولة بفاصلة" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" name="repo_link" placeholder="Repo Link"
+                        class="flex-1 border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="demo_link" placeholder="Demo Link"
+                        class="flex-1 border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Project Image</label>
+                    <div class="flex items-center gap-4">
+                        <div id="project-image-preview"
+                            class="w-16 h-16 rounded-xl bg-gray-200 dark:bg-slate-600 bg-cover bg-center border-2 border-primary">
+                        </div>
+                        <label
+                            class="cursor-pointer bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-600 transition-colors">
+                            <span>Upload Image...</span>
+                            <input type="file" accept="image/*" class="hidden"
+                                onchange="handleProjectImageUpload(this)">
+                        </label>
+                    </div>
+                    <input type="hidden" name="image" id="project-image-input">
+                </div>
+                <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                    <i class="fas fa-plus"></i> إضافة مشروع
+                </button>
+            </form>
+        </div>
+
+        <!-- Experience Tab -->
+        <div id="experience-tab"
+            class="tab-content bg-white dark:bg-slate-800 p-6 rounded-b-lg rounded-tr-lg shadow-lg">
+            <h2 class="text-lg font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-briefcase text-primary"></i> إدارة الخبرات والتعليم
+            </h2>
+            <div id="experience-list" class="space-y-4 mb-6"></div>
+            <hr class="my-6 border-gray-200 dark:border-slate-700">
+            <h3 class="font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-plus-circle text-green-600"></i> إضافة خبرة/تعليم جديد
+            </h3>
+            <form id="experience-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="role" placeholder="Role / Degree (EN)" required
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="role_ar" placeholder="المسمى / الشهادة (AR)" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="company" placeholder="Company / University (EN)" required
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="company_ar" placeholder="الشركة / الجامعة (AR)" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="duration" placeholder="Duration e.g. 2021-2023 (EN)" required
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                    <input type="text" name="duration_ar" placeholder="الفترة (AR)" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <textarea name="description" placeholder="Description (EN)" rows="3"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary"></textarea>
+                    <textarea name="description_ar" placeholder="الوصف (AR)" rows="3" dir="rtl"
+                        class="block w-full border border-gray-300 dark:border-slate-600 p-3 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                    <i class="fas fa-plus"></i> إضافة
+                </button>
+            </form>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-content bg-white dark:bg-slate-800 p-6 rounded-b-lg rounded-tr-lg shadow-lg">
+            <h2 class="text-lg font-bold mb-6 text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-sliders-h text-primary"></i> إعدادات الموقع
+            </h2>
+            <form id="settings-form" class="space-y-6">
+                <!-- Social Links -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-gray-900 dark:text-white border-b pb-2">روابط التواصل الاجتماعي</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">GitHub</label>
+                            <input type="text" name="github_url"
+                                class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">LinkedIn</label>
+                            <input type="text" name="linkedin_url"
+                                class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Twitter</label>
+                            <input type="text" name="twitter_url"
+                                class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="space-y-4 pt-4">
+                    <h3 class="font-bold text-gray-900 dark:text-white border-b pb-2">إحصائيات الموقع</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">سنوات
+                                الخبرة</label>
+                            <input type="number" name="years_experience"
+                                class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">عدد المشاريع
+                                المكتملة</label>
+                            <input type="number" name="projects_count"
+                                class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appearance -->
+                <div class="space-y-4 pt-4">
+                    <h3 class="font-bold text-gray-900 dark:text-white border-b pb-2">المظهر</h3>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الثيم
+                            الافتراضي</label>
+                        <select name="theme_default"
+                            class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                            <option value="dark">مظلم (Dark)</option>
+                            <option value="light">فاتح (Light)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Security -->
+                <div class="space-y-4 pt-4">
+                    <h3 class="font-bold text-gray-900 dark:text-white border-b pb-2">الأمان / Security</h3>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">تغيير كلمة المرور
+                            (Change Password)</label>
+                        <input type="text" name="admin_password" placeholder="New Password"
+                            class="settings-input w-full border border-gray-300 dark:border-slate-600 rounded-md p-3 bg-white dark:bg-slate-700 text-gray-900 dark:text-white">
+                        <p class="text-xs text-gray-500 mt-1">Leave empty to keep current password.</p>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-lg font-medium shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 w-full md:w-auto">
+                    <i class="fas fa-save"></i> حفظ الإعدادات / Save Settings
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div
+            class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 py-3 rounded-full shadow-2xl flex items-center gap-2">
+            <i id="toast-icon" class="fas fa-check-circle text-green-500"></i>
+            <span id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- Theme Script -->
+    <script src="js/theme.js"></script>
+
+    <script>
+        // Login Logic
+        console.log('Login script loaded');
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+            loginForm.onsubmit = async (e) => {
+                e.preventDefault();
+                console.log('Form submitted');
+                const password = document.getElementById('login-password').value;
+
+                // Show loading state
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerText;
+                submitBtn.innerText = 'Checking...';
+
+                try {
+                    const res = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password })
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        sessionStorage.setItem('admin_token', data.token);
+                        unlockAdmin();
+                    } else {
+                        const errEl = document.getElementById('login-error');
+                        errEl.textContent = 'Incorrect password';
+                        errEl.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert('Login Error: ' + error.message);
+                } finally {
+                    submitBtn.innerText = originalText;
+                }
+            };
+        } else {
+            console.error('Login form not found!');
+        }
+
+
+        function unlockAdmin() {
+            document.getElementById('login-overlay').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('main-nav').classList.remove('blur-sm');
+            document.getElementById('main-content').classList.remove('blur-sm');
+            loadData();
+        }
+
+        // Check Session on Load
+        // Ideally verify token with backend, but for simplicity we trust session storage + password check creates it
+        if (sessionStorage.getItem('admin_token') === 'logged-in') {
+            unlockAdmin();
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle text-red-500';
+            } else {
+                toastIcon.className = 'fas fa-check-circle text-green-500';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        function showTab(tabName, btn) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('border-primary', 'text-primary');
+                b.classList.add('text-gray-500', 'dark:text-gray-400');
+            });
+
+            document.getElementById(tabName + '-tab').classList.add('active');
+            if (btn) {
+                btn.classList.add('border-primary', 'text-primary');
+                btn.classList.remove('text-gray-500', 'dark:text-gray-400');
+            }
+        }
+
+        function handleImageUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const base64 = e.target.result;
+                    document.getElementById('image-preview').style.backgroundImage = `url('${base64}')`;
+                    document.querySelector('input[name="image_url"]').value = base64;
+                }
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch('/api/data');
+                const data = await res.json();
+                globalData = data; // Store globally for edit access
+
+                // Fill Profile
+                const profileForm = document.getElementById('profile-form');
+                profileForm.name.value = data.profile.name || '';
+                profileForm.name_ar.value = data.profile.name_ar || '';
+                profileForm.title.value = data.profile.title || '';
+                profileForm.title_ar.value = data.profile.title_ar || '';
+                profileForm.bio.value = data.profile.bio || '';
+                profileForm.bio_ar.value = data.profile.bio_ar || '';
+                if (profileForm.about_text) profileForm.about_text.value = data.profile.about_text || '';
+                if (profileForm.about_text_ar) profileForm.about_text_ar.value = data.profile.about_text_ar || '';
+                if (profileForm.availability) profileForm.availability.value = data.profile.availability || '';
+                if (profileForm.availability_ar) profileForm.availability_ar.value = data.profile.availability_ar || '';
+                profileForm.email.value = data.profile.email || '';
+                profileForm.location.value = data.profile.location || '';
+                profileForm.location_ar.value = data.profile.location_ar || '';
+                profileForm.phone.value = data.profile.phone || '';
+                profileForm.image_url.value = data.profile.image_url || '';
+
+                // Set Preview
+                if (data.profile.image_url) {
+                    document.getElementById('image-preview').style.backgroundImage = `url('${data.profile.image_url}')`;
+                } else {
+                    document.getElementById('image-preview').style.backgroundImage = '';
+                }
+
+                // Fill Settings
+                const settingsForm = document.getElementById('settings-form');
+                if (data.settings) {
+                    Object.keys(data.settings).forEach(key => {
+                        const input = settingsForm.elements[key];
+                        if (input) input.value = data.settings[key];
+                    });
+                }
+
+                // Fill Skills
+                const skillsList = document.getElementById('skills-list');
+                skillsList.innerHTML = '';
+                data.skills.forEach(s => {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between items-center bg-gray-50 dark:bg-slate-700 p-4 rounded-lg border border-gray-200 dark:border-slate-600 hover:shadow-md transition-all';
+                    div.innerHTML = `
+                        <span class="text-gray-900 dark:text-white">
+                            <i class="${s.icon || 'fas fa-code'} text-primary ml-2"></i>
+                            <b class="text-primary">${s.category}:</b> ${s.name} <span class="text-xs text-gray-500">(${s.name_ar || '-'})</span>
+                        </span>
+                        <div class="flex gap-2">
+                             <button onclick="editItem('skills', ${s.id})" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 p-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded transition-all">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteItem('skills', ${s.id})" class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    skillsList.appendChild(div);
+                });
+
+                // Fill Projects
+                const projectsList = document.getElementById('projects-list');
+                projectsList.innerHTML = '';
+                data.projects.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-gray-50 dark:bg-slate-700 p-5 rounded-lg border border-gray-200 dark:border-slate-600 hover:shadow-md transition-all';
+                    div.innerHTML = `
+                        <div class="flex justify-between items-start font-bold text-gray-900 dark:text-white mb-2">
+                            <span class="text-lg"><i class="fas fa-folder-open text-primary ml-2"></i>${p.title} <span class="text-sm font-normal text-gray-500">(${p.title_ar || '-'})</span></span>
+                            <div class="flex gap-2">
+                                <button onclick="editItem('projects', ${p.id})" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 p-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded transition-all">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="deleteItem('projects', ${p.id})" class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">${p.description}</p>
+                        <div class="flex gap-2 flex-wrap">
+                            ${p.tags ? p.tags.split(',').map(tag => `<span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded">${tag.trim()}</span>`).join('') : ''}
+                        </div>
+                    `;
+                    projectsList.appendChild(div);
+                });
+                // Fill Experience
+                const experienceList = document.getElementById('experience-list');
+                experienceList.innerHTML = '';
+                data.experience.forEach(exp => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-gray-50 dark:bg-slate-700 p-5 rounded-lg border border-gray-200 dark:border-slate-600 hover:shadow-md transition-all';
+                    div.innerHTML = `
+                        <div class="flex justify-between items-start font-bold text-gray-900 dark:text-white mb-2">
+                            <span class="text-lg"><i class="fas fa-briefcase text-primary ml-2"></i>${exp.role} <span class="text-sm font-normal text-gray-500">(${exp.title_ar || '-'})</span></span>
+                            <div class="flex gap-2">
+                                <button onclick="editItem('experience', ${exp.id})" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 p-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded transition-all">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="deleteItem('experience', ${exp.id})" class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold text-primary mb-1">${exp.company} | ${exp.duration}</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">${exp.description}</p>
+                    `;
+                    experienceList.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showToast('فشل تحميل البيانات', 'error');
+            }
+        }
+
+        async function deleteItem(type, id) {
+            if (!confirm('هل أنت متأكد من الحذف؟')) return;
+            try {
+                const res = await fetch(`/api/${type}/${id}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error();
+                showToast('تم الحذف بنجاح');
+                loadData();
+            } catch (error) {
+                console.error('Error deleting item:', error);
+                showToast('فشل الحذف', 'error');
+            }
+        }
+
+        document.getElementById('profile-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'فشل التحديث');
+                }
+                showToast('تم تحديث الملف الشخصي بنجاح ✓');
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                showToast(error.message, 'error');
+            }
+        };
+
+        document.getElementById('experience-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            try {
+                const editId = e.target.dataset.editId;
+                const method = editId ? 'PUT' : 'POST';
+                const url = editId ? `/api/experience/${editId}` : '/api/experience';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error();
+                resetForm('experience-form');
+                showToast(editId ? 'تم تحديث الخبرة' : 'تمت إضافة الخبرة');
+                loadData();
+            } catch (error) {
+                console.error('Error adding experience:', error);
+                showToast('فشل إضافة الخبرة', 'error');
+            }
+        };
+
+        document.getElementById('skill-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            try {
+                const editId = e.target.dataset.editId;
+                const method = editId ? 'PUT' : 'POST';
+                const url = editId ? `/api/skills/${editId}` : '/api/skills';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error();
+                resetForm('skill-form');
+                showToast(editId ? 'تم تحديث المهارة' : 'تمت إضافة المهارة');
+                loadData();
+            } catch (error) {
+                console.error('Error adding skill:', error);
+                showToast('فشل إضافة المهارة', 'error');
+            }
+        };
+
+        document.getElementById('project-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            try {
+                const editId = e.target.dataset.editId;
+                const method = editId ? 'PUT' : 'POST';
+                const url = editId ? `/api/projects/${editId}` : '/api/projects';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error();
+                resetForm('project-form');
+                showToast(editId ? 'تم تحديث المشروع' : 'تمت إضافة المشروع');
+                // loadData();
+            } catch (error) {
+                console.error('Error adding project:', error);
+                showToast('فشل إضافة المشروع', 'error');
+            }
+        };
+
+        document.getElementById('settings-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            try {
+                const res = await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error();
+                showToast('تم حفظ الإعدادات بنجاح ✓');
+            } catch (error) {
+                console.error('Error updating settings:', error);
+                showToast('فشل حفظ الإعدادات', 'error');
+            }
+        };
+
+        loadData();
+
+        function handleProjectImageUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    // Update preview
+                    document.getElementById('project-image-preview').style.backgroundImage = `url('${e.target.result}')`;
+                    // Update hidden input
+                    document.getElementById('project-image-input').value = e.target.result;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        let globalData = {};
+
+        function editItem(type, id) {
+            let item;
+            if (type === 'skills') item = globalData.skills.find(i => i.id === id);
+            else if (type === 'projects') item = globalData.projects.find(i => i.id === id);
+            else if (type === 'experience') item = globalData.experience.find(i => i.id === id);
+
+            if (!item) return;
+
+            // Populate Form based on type
+            if (type === 'skills') {
+                const form = document.getElementById('skill-form');
+                form.category.value = item.category;
+                form.name.value = item.name;
+                form.name_ar.value = item.name_ar || '';
+                form.percent.value = item.percent || '';
+                form.icon.value = item.icon || '';
+                form.dataset.editId = id;
+                const btn = form.querySelector('button[type="submit"]');
+                btn.innerHTML = '<i class="fas fa-save"></i> تحديث المهارة';
+                btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                form.scrollIntoView({ behavior: 'smooth' });
+            } else if (type === 'projects') {
+                const form = document.getElementById('project-form');
+                form.title.value = item.title;
+                form.title_ar.value = item.title_ar || '';
+                form.description.value = item.description;
+                form.description_ar.value = item.description_ar || '';
+                form.repo_link.value = item.repo_link || '';
+                form.demo_link.value = item.demo_link || '';
+                form.tags.value = item.tags || '';
+                form.tags_ar.value = item.tags_ar || '';
+                if (item.image) {
+                    document.getElementById('project-image-preview').style.backgroundImage = `url('${item.image}')`;
+                    document.getElementById('project-image-input').value = item.image;
+                } else {
+                    document.getElementById('project-image-preview').style.backgroundImage = '';
+                    document.getElementById('project-image-input').value = '';
+                }
+                form.dataset.editId = id;
+                const btn = form.querySelector('button[type="submit"]');
+                btn.innerHTML = '<i class="fas fa-save"></i> تحديث المشروع';
+                btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                form.scrollIntoView({ behavior: 'smooth' });
+            } else if (type === 'experience') {
+                const form = document.getElementById('experience-form');
+                form.role.value = item.role;
+                form.role_ar.value = item.title_ar || '';
+                form.company.value = item.company;
+                form.company_ar.value = item.company_ar || '';
+                form.duration.value = item.duration;
+                form.duration_ar.value = item.date_ar || '';
+                form.description.value = item.description;
+                form.description_ar.value = item.description_ar || '';
+                form.dataset.editId = id;
+                const btn = form.querySelector('button[type="submit"]');
+                btn.innerHTML = '<i class="fas fa-save"></i> تحديث الخبرة';
+                btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                form.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetForm(formId) {
+            const form = document.getElementById(formId);
+            form.reset();
+            delete form.dataset.editId;
+            const btn = form.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-plus"></i> إضافة';
+            btn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            btn.classList.add('bg-green-600', 'hover:bg-green-700');
+            // reset custom elements if any
+            if (formId === 'project-form') {
+                document.getElementById('project-image-preview').style.backgroundImage = '';
+                document.getElementById('project-image-input').value = '';
+            }
+        }
+    </script>
+</body>
+
+</html>

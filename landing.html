@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Product Landing Page</title>
+    <!-- Fonts: Outfit (EN) & Tajawal (AR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/landing.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">TechProduct.</a>
+
+            <!-- Note: Hidden on mobile for simplicity in this demo, usually handled with burger menu -->
+            <div class="nav-actions">
+                <button id="theme-toggle" class="lang-btn" style="margin-right: 10px;">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="lang-toggle" class="lang-btn">
+                    <i class="fas fa-globe"></i>
+                    <span>English</span>
+                </button>
+                <a href="#" class="btn btn-primary small" data-i18n="nav_cta">ابدأ الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>
+                    <span data-i18n="hero_title">ابنِ بشكل أسرع مع </span>
+                    <span data-i18n="hero_title_span">أدوات ذكية</span>
+                </h1>
+                <p data-i18n="hero_desc">
+                    المنصة الشاملة المصممة لمساعدتك على توسيع عملك، تحليل البيانات، والوصول إلى المزيد من العملاء بكل
+                    سهولة.
+                </p>
+                <div class="hero-btns">
+                    <a href="#" class="btn btn-primary" data-i18n="hero_btn_primary">ابدأ تجربة مجانية</a>
+                    <a href="#" class="btn btn-secondary" data-i18n="hero_btn_secondary">شاهد العرض</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="glass-card">
+                    <div class="stat-row">
+                        <div>
+                            <h4 style="color: var(--text-muted);">Total Users</h4>
+                            <h3>1,204,500</h3>
+                        </div>
+                        <i class="fas fa-users" style="color: var(--secondary); font-size: 1.5rem;"></i>
+                    </div>
+                    <div class="stat-row">
+                        <div>
+                            <h4 style="color: var(--text-muted);">Revenue</h4>
+                            <h3>$54,200</h3>
+                        </div>
+                        <i class="fas fa-chart-line" style="color: var(--secondary); font-size: 1.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="feat_title">لماذا تختارنا؟</h2>
+                <p data-i18n="feat_desc">كل ما تحتاجه للنجاح في مكان واحد.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 data-i18n="feat_1_title">تحليلات فورية</h3>
+                    <p data-i18n="feat_1_desc">راقب بياناتك لحظة بلحظة مع لوحة التحكم المتقدمة لدينا.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 data-i18n="feat_2_title">نطاق عالمي</h3>
+                    <p data-i18n="feat_2_desc">صل إلى العملاء في جميع أنحاء العالم بفضل بنيتنا التحتية سريعة الاستجابة.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-i18n="feat_3_title">أمان وموثوقية</h3>
+                    <p data-i18n="feat_3_desc">أمان بمواصفات عالمية للحفاظ على بياناتك محمية على مدار الساعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2 data-i18n="cta_title">هل أنت مستعد لتغيير عملك؟</h2>
+                <a href="#" class="btn btn-primary" data-i18n="cta_btn">انضم الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p data-i18n="footer_copy">© 2024 TechProduct. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+
+</html>
