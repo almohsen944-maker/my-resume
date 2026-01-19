@@ -345,18 +345,7 @@ app.delete('/api/skills/:id', (req, res) => {
     });
 });
 
-// Add Project
-app.post('/api/projects', (req, res) => {
-    const { title, description, tags, repo_link, demo_link } = req.body;
-    if (!title || !description) {
-        return res.status(400).json({ error: "Title and Description are required." });
-    }
-    db.run(`INSERT INTO projects (title, description, tags, repo_link, demo_link) VALUES (?, ?, ?, ?, ?)`,
-        [title, description, tags, repo_link, demo_link], function (err) {
-            if (err) return res.status(500).json({ error: err.message });
-            res.json({ id: this.lastID });
-        });
-});
+
 
 // Delete Project
 app.delete('/api/projects/:id', (req, res) => {
@@ -366,18 +355,7 @@ app.delete('/api/projects/:id', (req, res) => {
     });
 });
 
-// Experience Endpoints
-app.post('/api/experience', (req, res) => {
-    const { role, company, duration, description } = req.body;
-    if (!role || !company) {
-        return res.status(400).json({ error: "Role and Company are required." });
-    }
-    db.run(`INSERT INTO experience (role, company, duration, description) VALUES (?, ?, ?, ?)`,
-        [role, company, duration, description], function (err) {
-            if (err) return res.status(500).json({ error: err.message });
-            res.json({ id: this.lastID });
-        });
-});
+
 
 app.delete('/api/experience/:id', (req, res) => {
     db.run(`DELETE FROM experience WHERE id = ?`, req.params.id, function (err) {

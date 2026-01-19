@@ -33,30 +33,10 @@
 
 <body class="bg-gray-100 dark:bg-slate-900 min-h-screen transition-colors">
     <!-- Login Overlay -->
-    <div id="login-overlay"
-        class="fixed inset-0 bg-gray-900 dark:bg-black z-[100] flex items-center justify-center transition-opacity duration-300">
-        <div class="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-2xl w-full max-w-md mx-4">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-                <i class="fas fa-lock text-primary mb-2 block text-4xl mx-auto"></i>
-                Admin Login
-            </h2>
-            <form id="login-form" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
-                    <input type="password" id="login-password" required
-                        class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 outline-none focus:ring-2 focus:ring-primary">
-                </div>
-                <div id="login-error" class="text-red-500 text-sm hidden text-center">Incorrect password</div>
-                <button type="submit"
-                    class="w-full bg-primary hover:bg-primary-hover text-white py-3 rounded-lg font-bold shadow-lg transition-transform hover:scale-[1.02]">
-                    Login
-                </button>
-            </form>
-        </div>
-    </div>
+
 
     <!-- Navigation -->
-    <nav class="bg-white dark:bg-slate-800 shadow-md p-4 mb-8 border-b border-gray-200 dark:border-slate-700 blur-sm transition-all duration-300"
+    <nav class="bg-white dark:bg-slate-800 shadow-md p-4 mb-8 border-b border-gray-200 dark:border-slate-700 transition-all duration-300"
         id="main-nav">
         <div class="container mx-auto flex justify-between items-center">
             <h1 class="text-xl font-bold text-gray-900 dark:text-white">
@@ -74,7 +54,7 @@
         </div>
     </nav>
 
-    <div class="container mx-auto px-4 pb-12 blur-sm transition-all duration-300" id="main-content">
+    <div class="container mx-auto px-4 pb-12 transition-all duration-300" id="main-content">
         <!-- Tabs -->
         <div
             class="flex border-b border-gray-200 dark:border-slate-700 mb-8 overflow-x-auto bg-white dark:bg-slate-800 rounded-t-lg">
@@ -477,60 +457,8 @@
     <script src="js/theme.js"></script>
 
     <script>
-        // Login Logic
-        console.log('Login script loaded');
-        const loginForm = document.getElementById('login-form');
-        if (loginForm) {
-            loginForm.onsubmit = async (e) => {
-                e.preventDefault();
-                console.log('Form submitted');
-                const password = document.getElementById('login-password').value;
-
-                // Show loading state
-                const submitBtn = e.target.querySelector('button[type="submit"]');
-                const originalText = submitBtn.innerText;
-                submitBtn.innerText = 'Checking...';
-
-                try {
-                    const res = await fetch('/api/login', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ password })
-                    });
-                    const data = await res.json();
-
-                    if (data.success) {
-                        sessionStorage.setItem('admin_token', data.token);
-                        unlockAdmin();
-                    } else {
-                        const errEl = document.getElementById('login-error');
-                        errEl.textContent = 'Incorrect password';
-                        errEl.classList.remove('hidden');
-                    }
-                } catch (error) {
-                    console.error('Login error:', error);
-                    alert('Login Error: ' + error.message);
-                } finally {
-                    submitBtn.innerText = originalText;
-                }
-            };
-        } else {
-            console.error('Login form not found!');
-        }
-
-
-        function unlockAdmin() {
-            document.getElementById('login-overlay').classList.add('opacity-0', 'pointer-events-none');
-            document.getElementById('main-nav').classList.remove('blur-sm');
-            document.getElementById('main-content').classList.remove('blur-sm');
-            loadData();
-        }
-
-        // Check Session on Load
-        // Ideally verify token with backend, but for simplicity we trust session storage + password check creates it
-        if (sessionStorage.getItem('admin_token') === 'logged-in') {
-            unlockAdmin();
-        }
+        // Initialize Data
+        loadData();
 
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
